@@ -1,0 +1,4 @@
+gene,data
+PTEN,"{'gene': {'gene_id': 'ENSG00000171862', 'symbol': 'PTEN', 'gnomad_constraint': {'pli': 0.33815607344032284, 'oe_lof': 0.40702084497191254, 'oe_lof_lower': 0.28394313122985926, 'oe_lof_upper': 0.5972332460642497, 'oe_mis': 0.4443628581613739, 'oe_mis_lower': 0.3976683942669455, 'oe_mis_upper': 0.49754035667844193}}}"
+GAPDH,"{'gene': {'gene_id': 'ENSG00000111640', 'symbol': 'GAPDH', 'gnomad_constraint': {'pli': 0.2629737948471448, 'oe_lof': 0.4164854168221826, 'oe_lof_lower': 0.271162042068851, 'oe_lof_upper': 0.6621659697397454, 'oe_mis': 0.6762010715687051, 'oe_mis_lower': 0.6154389401931499, 'oe_mis_upper': 0.7440336164473054}}}"
+TP53,"{'gene': {'gene_id': 'ENSG00000141510', 'symbol': 'TP53', 'gnomad_constraint': {'pli': 0.999595868281925, 'oe_lof': 0.2582140811696815, 'oe_lof_lower': 0.1654631160963161, 'oe_lof_upper': 0.4183620979251529, 'oe_mis': 0.8851341366742863, 'oe_mis_lower': 0.8204814882306387, 'oe_mis_upper': 0.9557707814558198}}}"

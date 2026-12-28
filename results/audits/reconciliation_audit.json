@@ -1,0 +1,227 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\wetlab-sanger-qpcr-toolkit",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      "docs/PIPELINE_SPEC.md": "f7659860de181121eb8352d885a3b4dce2e01fbfa3950c79cccbf954087dc870",
+      "docs/STUDY_DESIGN.md": "05229ac9726da3c133d9a259d64bbe3ab96e752e3348feae00f6500e35dbe281",
+      "README.md": "66d7293aff6c44660965651355866549a643f89386af381e94dd3147040b3e29",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig0_stage01_input_forensics.png": "08d0f897036ba0f6ba61d179a21530471c8e42ae2a601f709cddc195d17d15ba",
+      "results/figures/fig0_stage01_input_forensics.svg": "2bade2b0e4e57a8ff165b801b571cd8104a5f176fb6bb00dce3892159d4f02b0",
+      "results/figures/fig1_qpcr_miqe_audit.png": "5706298cceef39e85f9183b980b468b8f489fdf98d317b6d905485fde626c12c",
+      "results/figures/fig1_qpcr_miqe_audit.svg": "f5f9b2ff0db7a6dbefb396862629d5f6ad8b0571d44a898c510be53e63c260ce",
+      "results/figures/fig2_sanger_chromatogram_audit.png": "f4f44a5631cbdb83200faae0b09dfe8ec9883847a394fcea400c19ac7925b1f8",
+      "results/figures/fig2_sanger_chromatogram_audit.svg": "d61c9fedce2a1fbe1836dfb99219069380677e85bab11a7e8d7708bcad331fd1",
+      "results/figures/fig3_primer_pseudogene_audit.png": "e1982dfccc970e308a4b0896549d35d85c8ea6e90339cfa3479f6b9f56009cb6",
+      "results/figures/fig3_primer_pseudogene_audit.svg": "df48dcdf3aeb164a1971360139451f4230aa0a9234d6744410f02f270927a30b",
+      "results/figures/fig4_wetlab_triage_summary.png": "07e5851c3708386c3b96bb64f7917372c0f7b7aae863076e3118872885a199ea",
+      "results/figures/fig4_wetlab_triage_summary.svg": "a93b8d66b713f78e900c71b4e9276ceaed9b4c89c4975c30b8c3e6969520e235",
+      "results/report.html": "3b7a78a652a9f278bcf4adb9071371213a71fff2bec04afcea6a543be5df1110",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/input_checksums.csv": "2c7bc75d025dbf582cd3e59d60c1207dc8ad5b11e7f48a1a36b91cfc43bb34c1",
+      "results/tables/primer_pseudogene_mismatches.csv": "4e725f090386d0486eaf1c84235257953f5590003df20bc519745351db055839",
+      "results/tables/primer_thermo_qc.csv": "88c22c919966a7002f90f05e7877e8ccce6c10970eb4c24c9d70b79f1ae4e0fc",
+      "results/tables/pubmed_provenance.csv": "f1c9ed2fd13a49fc3f4cda2b6b845afc090185627e6d86084aa8f3544385a66f",
+      "results/tables/qpcr_efficiency.csv": "1b33597ee8595ea2d4b99d9de0c2c9d255ec5e273672e9529ab674e5154c7638",
+      "results/tables/qpcr_pfaffl_vs_ddct.csv": "7eb938b45e2126d036407c4985c1d784840d09d96020fec8432e3cfa8df25de8",
+      "results/tables/qpcr_ref_stability.csv": "1e551672b25ae69a7f55264f2d828fd78907cdc7ded995763adcb1e176a453a4",
+      "results/tables/sanger_heterozygous_peaks.csv": "5b350359725b9d56710be3b465a1f5e33d9bcba619d0835c1048773d79dcbb98",
+      "results/tables/sanger_trace_qc.csv": "32c60b3692101fd1ce5a0f1588c512b5aece4f350b05fa62f57652ed4de17a26",
+      "results/tables/stage01_rdml_inventory.csv": "871d63e10a0a93040b3aa613682b7d34b8e6d4f1135423535af2b408a9000f6c",
+      "results/tables/stage01_refseq_inventory.csv": "cd6c59c473e7b59e004c34fb6d69c546900f5658bad1da1298295f0e25d99f28",
+      "results/tables/stage01_sanger_inventory.csv": "052b5b52b94a4c3bf0956d582b3827166bbe8b866a759ff36508c446f90e42db",
+      "results/tables/stage01_vermeulen_forensics.csv": "629f9ed2c02641f255269f469810e46dd2d87c45939a3681762a5455e8b01112",
+      "results/tables/stage02_genorm_v_values.csv": "3f23c05bc438b62d47185344dffe23ac148f11e845086b648962de57f74779a6",
+      "results/tables/stage02_gtex_ref_stability.csv": "f1e5f00e53cf96ed17abaec072dad89d5f2e5a980825920f74abb9288f5e6abb",
+      "results/tables/stage02_perturbation_summary.csv": "da1c6d3d4e45de3387803110fa048396c0f88783018826180bc77e48e7b72195",
+      "results/tables/stage02_rdml_audit.csv": "60f598d3a58ede8b6a491f2774c2665900db873be69fa04f9d13f65a10ba47e2",
+      "results/tables/stage03_null_calibration.csv": "d89fcdddbb7b5d08a149014698078bd3d9219fdc269f03adcadea0c0d9a645d3",
+      "results/tables/stage03_sanger_validation.csv": "c3a44cf340dece40da70b3883e171a74a87bd18c374f1b4fe87d541cf5de78b8",
+      "results/tables/stage04_ensembl_mane_exons.csv": "ddef189a72b944401770e42b77f9c76cc00caf827dc10fe0aaef3d7ec4366f90",
+      "results/tables/stage04_gnomad_primer_snps.csv": "fa40b46bae92f6e30b6398e62031c42037d24371d4b3f37fb3a7012f76ddd6a5",
+      "results/tables/stage04_junction_vulnerability_scan.csv": "6afb737443a5c728cb0196df3c86a99e0fe9fc546b1e4a87c3e03bc22474c303",
+      "results/tables/stage04_perturbation_summary.csv": "8584703bf322edb8c444348b2b9fb8c5c25cdbaad64ffd2630681daeec530b4d",
+      "src/01_verify_inputs_and_metadata.py": "ec4d1ca8eeda4e5e0738786c34cadbd447655176e1dd35683310eea3bfb7e066",
+      "src/02_qpcr_miqe_pfaffl_audit.py": "1ffc5ecece3925c0f6d16f3995acc4ec833d27e33a1db63c247d9cbe9583c85e",
+      "src/03_sanger_ab1_forensics.py": "34fd4c82c7dfe2b34836b8fef26e4cbefa6e2a7ada358149c93fdd2c2202e7d6",
+      "src/04_primer_pseudogene_audit.py": "72a2217c11b4307aa80bbcf8976af218ffdbdd5ae0c05c5204d9fdf7f481bee8",
+      "src/05_build_report.py": "39fe54eefb3782277bd8a8b9cef1a61d6dd3e9db0d7c8f2b9fff004657a183f1",
+      "src/reconcile_numbers.py": "cac85c568a7fcc90be01e0655e3b674bf397ca9b5741bbe298c9974f8f65cfa0"
+    },
+    "unresolved_blockers": 0
+  },
+  "tracked_file_sha256": {
+    "docs/PIPELINE_SPEC.md": "f7659860de181121eb8352d885a3b4dce2e01fbfa3950c79cccbf954087dc870",
+    "docs/STUDY_DESIGN.md": "05229ac9726da3c133d9a259d64bbe3ab96e752e3348feae00f6500e35dbe281",
+    "README.md": "66d7293aff6c44660965651355866549a643f89386af381e94dd3147040b3e29",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig0_stage01_input_forensics.png": "08d0f897036ba0f6ba61d179a21530471c8e42ae2a601f709cddc195d17d15ba",
+    "results/figures/fig0_stage01_input_forensics.svg": "2bade2b0e4e57a8ff165b801b571cd8104a5f176fb6bb00dce3892159d4f02b0",
+    "results/figures/fig1_qpcr_miqe_audit.png": "5706298cceef39e85f9183b980b468b8f489fdf98d317b6d905485fde626c12c",
+    "results/figures/fig1_qpcr_miqe_audit.svg": "f5f9b2ff0db7a6dbefb396862629d5f6ad8b0571d44a898c510be53e63c260ce",
+    "results/figures/fig2_sanger_chromatogram_audit.png": "f4f44a5631cbdb83200faae0b09dfe8ec9883847a394fcea400c19ac7925b1f8",
+    "results/figures/fig2_sanger_chromatogram_audit.svg": "d61c9fedce2a1fbe1836dfb99219069380677e85bab11a7e8d7708bcad331fd1",
+    "results/figures/fig3_primer_pseudogene_audit.png": "e1982dfccc970e308a4b0896549d35d85c8ea6e90339cfa3479f6b9f56009cb6",
+    "results/figures/fig3_primer_pseudogene_audit.svg": "df48dcdf3aeb164a1971360139451f4230aa0a9234d6744410f02f270927a30b",
+    "results/figures/fig4_wetlab_triage_summary.png": "07e5851c3708386c3b96bb64f7917372c0f7b7aae863076e3118872885a199ea",
+    "results/figures/fig4_wetlab_triage_summary.svg": "a93b8d66b713f78e900c71b4e9276ceaed9b4c89c4975c30b8c3e6969520e235",
+    "results/report.html": "3b7a78a652a9f278bcf4adb9071371213a71fff2bec04afcea6a543be5df1110",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/input_checksums.csv": "2c7bc75d025dbf582cd3e59d60c1207dc8ad5b11e7f48a1a36b91cfc43bb34c1",
+    "results/tables/primer_pseudogene_mismatches.csv": "4e725f090386d0486eaf1c84235257953f5590003df20bc519745351db055839",
+    "results/tables/primer_thermo_qc.csv": "88c22c919966a7002f90f05e7877e8ccce6c10970eb4c24c9d70b79f1ae4e0fc",
+    "results/tables/pubmed_provenance.csv": "f1c9ed2fd13a49fc3f4cda2b6b845afc090185627e6d86084aa8f3544385a66f",
+    "results/tables/qpcr_efficiency.csv": "1b33597ee8595ea2d4b99d9de0c2c9d255ec5e273672e9529ab674e5154c7638",
+    "results/tables/qpcr_pfaffl_vs_ddct.csv": "7eb938b45e2126d036407c4985c1d784840d09d96020fec8432e3cfa8df25de8",
+    "results/tables/qpcr_ref_stability.csv": "1e551672b25ae69a7f55264f2d828fd78907cdc7ded995763adcb1e176a453a4",
+    "results/tables/sanger_heterozygous_peaks.csv": "5b350359725b9d56710be3b465a1f5e33d9bcba619d0835c1048773d79dcbb98",
+    "results/tables/sanger_trace_qc.csv": "32c60b3692101fd1ce5a0f1588c512b5aece4f350b05fa62f57652ed4de17a26",
+    "results/tables/stage01_rdml_inventory.csv": "871d63e10a0a93040b3aa613682b7d34b8e6d4f1135423535af2b408a9000f6c",
+    "results/tables/stage01_refseq_inventory.csv": "cd6c59c473e7b59e004c34fb6d69c546900f5658bad1da1298295f0e25d99f28",
+    "results/tables/stage01_sanger_inventory.csv": "052b5b52b94a4c3bf0956d582b3827166bbe8b866a759ff36508c446f90e42db",
+    "results/tables/stage01_vermeulen_forensics.csv": "629f9ed2c02641f255269f469810e46dd2d87c45939a3681762a5455e8b01112",
+    "results/tables/stage02_genorm_v_values.csv": "3f23c05bc438b62d47185344dffe23ac148f11e845086b648962de57f74779a6",
+    "results/tables/stage02_gtex_ref_stability.csv": "f1e5f00e53cf96ed17abaec072dad89d5f2e5a980825920f74abb9288f5e6abb",
+    "results/tables/stage02_perturbation_summary.csv": "da1c6d3d4e45de3387803110fa048396c0f88783018826180bc77e48e7b72195",
+    "results/tables/stage02_rdml_audit.csv": "60f598d3a58ede8b6a491f2774c2665900db873be69fa04f9d13f65a10ba47e2",
+    "results/tables/stage03_null_calibration.csv": "d89fcdddbb7b5d08a149014698078bd3d9219fdc269f03adcadea0c0d9a645d3",
+    "results/tables/stage03_sanger_validation.csv": "c3a44cf340dece40da70b3883e171a74a87bd18c374f1b4fe87d541cf5de78b8",
+    "results/tables/stage04_ensembl_mane_exons.csv": "ddef189a72b944401770e42b77f9c76cc00caf827dc10fe0aaef3d7ec4366f90",
+    "results/tables/stage04_gnomad_primer_snps.csv": "fa40b46bae92f6e30b6398e62031c42037d24371d4b3f37fb3a7012f76ddd6a5",
+    "results/tables/stage04_junction_vulnerability_scan.csv": "6afb737443a5c728cb0196df3c86a99e0fe9fc546b1e4a87c3e03bc22474c303",
+    "results/tables/stage04_perturbation_summary.csv": "8584703bf322edb8c444348b2b9fb8c5c25cdbaad64ffd2630681daeec530b4d",
+    "src/01_verify_inputs_and_metadata.py": "ec4d1ca8eeda4e5e0738786c34cadbd447655176e1dd35683310eea3bfb7e066",
+    "src/02_qpcr_miqe_pfaffl_audit.py": "1ffc5ecece3925c0f6d16f3995acc4ec833d27e33a1db63c247d9cbe9583c85e",
+    "src/03_sanger_ab1_forensics.py": "34fd4c82c7dfe2b34836b8fef26e4cbefa6e2a7ada358149c93fdd2c2202e7d6",
+    "src/04_primer_pseudogene_audit.py": "72a2217c11b4307aa80bbcf8976af218ffdbdd5ae0c05c5204d9fdf7f481bee8",
+    "src/05_build_report.py": "39fe54eefb3782277bd8a8b9cef1a61d6dd3e9db0d7c8f2b9fff004657a183f1",
+    "src/reconcile_numbers.py": "cac85c568a7fcc90be01e0655e3b674bf397ca9b5741bbe298c9974f8f65cfa0"
+  },
+  "numeric_parity_checks": [
+    {
+      "metric": "verified_file_count",
+      "expected": "30",
+      "docs": {
+        "README.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "miqe_pass_ratio",
+      "expected": "51/64",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "max_p95_err",
+      "expected": "44.79%",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "pten_junc_vuln",
+      "expected": "87.5%",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "gapdh_junc_vuln",
+      "expected": "76.6%",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "pten_cds_null",
+      "expected": "97.6%",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "gapdh_cds_null",
+      "expected": "95.8%",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "primer_pass_ratio",
+      "expected": "3/9",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    },
+    {
+      "metric": "sanger_indel_count",
+      "expected": "4",
+      "docs": {
+        "README.md": true,
+        "docs/STUDY_DESIGN.md": true,
+        "results/report.html": true
+      },
+      "pass": true
+    }
+  ],
+  "figure_format_audit": {
+    "fig0_stage01_input_forensics": {
+      "png_kb": 601.9,
+      "has_svg": true,
+      "svg_editable_text": true
+    },
+    "fig1_qpcr_miqe_audit": {
+      "png_kb": 881.6,
+      "has_svg": true,
+      "svg_editable_text": true
+    },
+    "fig2_sanger_chromatogram_audit": {
+      "png_kb": 1216.9,
+      "has_svg": true,
+      "svg_editable_text": true
+    },
+    "fig3_primer_pseudogene_audit": {
+      "png_kb": 780.8,
+      "has_svg": true,
+      "svg_editable_text": true
+    },
+    "fig4_wetlab_triage_summary": {
+      "png_kb": 616.7,
+      "has_svg": true,
+      "svg_editable_text": true
+    }
+  },
+  "issues": []
+}

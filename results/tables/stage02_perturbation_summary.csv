@@ -1,0 +1,5 @@
+counterfactual_model,n_genes,pearson_r_vs_pfaffl,spearman_rho_vs_pfaffl,median_abs_delta_log2fc,max_abs_delta_log2fc,sign_concordance_pct
+"Naive 2^-ddCt (4 mRNA refs, E=2.0)",58,0.9987,0.9965,0.0293,0.2772,98.3
+"Naive 2^-ddCt (ALUsq only, E=2.0)",58,0.9599,0.9161,0.4558,1.6416,74.1
+Pfaffl (5 refs incl. ALUsq),58,0.9835,0.9673,0.1961,0.7375,84.5
+"Pfaffl (SDM Cq, 4 mRNA refs)",58,0.9984,0.9946,0.0447,0.1782,98.3

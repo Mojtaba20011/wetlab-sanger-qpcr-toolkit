@@ -1,0 +1,378 @@
+{
+  "schema_version": "3.0",
+  "stage": "02_hypothesis_auditor",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 1,
+    "MINOR": 2
+  },
+  "blockers": [],
+  "pillar_verdicts": {
+    "H1_qPCR_MIQE_Pfaffl": "ROBUST",
+    "H2_Sanger_AB1_PhaseShift": "ROBUST",
+    "H3_Primer_AntiPseudogene_gnomAD": "ROBUST"
+  },
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 60,
+      "FRAGILE": 8,
+      "ARTIFACT_OR_CONFOUNDED": 13
+    },
+    "non_robust_entities": [
+      {
+        "id": "ALUsq",
+        "label": "ALUsq",
+        "pillar": "H1_qPCR",
+        "detail": "E=568.75%, R2=0.65455, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "CAMTA1",
+        "label": "CAMTA1",
+        "pillar": "H1_qPCR",
+        "detail": "E=86.85%, R2=0.99668, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "CDKN3",
+        "label": "CDKN3",
+        "pillar": "H1_qPCR",
+        "detail": "E=87.31%, R2=0.99825, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "TYMS",
+        "label": "TYMS",
+        "pillar": "H1_qPCR",
+        "detail": "E=87.38%, R2=0.99809, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "PMP22",
+        "label": "PMP22",
+        "pillar": "H1_qPCR",
+        "detail": "E=87.89%, R2=0.99667, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "NTRK1",
+        "label": "NTRK1",
+        "pillar": "H1_qPCR",
+        "detail": "E=88.16%, R2=0.9982, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "MCM2",
+        "label": "MCM2",
+        "pillar": "H1_qPCR",
+        "detail": "E=88.86%, R2=0.99342, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "BIRC5",
+        "label": "BIRC5",
+        "pillar": "H1_qPCR",
+        "detail": "E=89.04%, R2=0.98907, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "DPYSL3",
+        "label": "DPYSL3",
+        "pillar": "H1_qPCR",
+        "detail": "E=91.88%, R2=0.99879, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PAICS",
+        "label": "PAICS",
+        "pillar": "H1_qPCR",
+        "detail": "E=92.03%, R2=0.9972, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "MAP2K4",
+        "label": "MAP2K4",
+        "pillar": "H1_qPCR",
+        "detail": "E=92.7%, R2=0.99681, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PRDM2",
+        "label": "PRDM2",
+        "pillar": "H1_qPCR",
+        "detail": "E=95.75%, R2=0.98642, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "NM23A",
+        "label": "NM23A",
+        "pillar": "H1_qPCR",
+        "detail": "E=100.88%, R2=0.99118, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "low_quality_control.ab1",
+        "label": "low_quality_control.ab1",
+        "pillar": "H2_Sanger",
+        "detail": "GLOBAL_LOW_QUALITY_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "input1_f.ab1",
+        "label": "input1_f.ab1",
+        "pillar": "H2_Sanger",
+        "detail": "MIXED_OR_TRAILING_NOISE",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "PTEN_P1_Naive_SingleExon",
+        "label": "PTEN_P1_Naive_SingleExon",
+        "pillar": "H3_Primer",
+        "detail": "gdna=False, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PTEN_P2_Naive_JunctionOnly",
+        "label": "PTEN_P2_Naive_JunctionOnly",
+        "pillar": "H3_Primer",
+        "detail": "gdna=True, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "GAPDH_P1_Naive_SingleExon",
+        "label": "GAPDH_P1_Naive_SingleExon",
+        "pillar": "H3_Primer",
+        "detail": "gdna=False, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "GAPDH_P2_Naive_JunctionOnly",
+        "label": "GAPDH_P2_Naive_JunctionOnly",
+        "pillar": "H3_Primer",
+        "detail": "gdna=True, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "TP53_P1_Naive_SingleExon",
+        "label": "TP53_P1_Naive_SingleExon",
+        "pillar": "H3_Primer",
+        "detail": "gdna=False, pg=True, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "TP53_P2_ShortIntron_Trap",
+        "label": "TP53_P2_ShortIntron_Trap",
+        "pillar": "H3_Primer",
+        "detail": "gdna=False, pg=True, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      }
+    ],
+    "blind_spots_stage01": [
+      "Vermeulen raw data provides fluorescence curves without per-patient clinical outcome/age/MYCN covariates, so Stage 02 evaluates technical MIQE/Pfaffl/geNorm performance rather than clinical survival.",
+      "Sanger .ab1 traces come from public benchmark kits (Synthego ICE, sangerseqR, Galaxy tracy) rather than matched PTEN/GAPDH clinical amplicons; Pillar 2 & Pillar 3 are intentionally decoupled.",
+      "No-RT (minus reverse-transcriptase) controls are not annotated inside the Vermeulen plate table; gDNA contamination is audited conceptually in Pillar 3 via exon-spanning primer checks.",
+      "Exact same-plate well swaps among unknown neuroblastoma cDNA samples (n=366) cannot be detected from SYBR fluorescence alone without orthogonal SNP/sample fingerprinting."
+    ],
+    "untested_space": [
+      "No per-patient clinical survival/MYCN-FISH status labels accompany the raw Vermeulen fluorescence export; MYCN quartiles are an expression proxy.",
+      "GTEx v10 reflects non-diseased adult tissues rather than pediatric neuroblastoma tumor biology.",
+      "No-RT controls are absent from the Vermeulen plates; genomic DNA exclusion is audited in Stage 04 via exon-spanning primer checks.",
+      "Galaxy tracy reference1.fasta is viral (MT121216.1, Pangolin coronavirus), so human Ensembl VEP annotation is intentionally reserved for Stage 04 human genes (PTEN/GAPDH/TP53).",
+      "Full multi-allele ICE/TIDE linear-regression deconvolution into exact indel percentage histograms is beyond the Phase-Shift forensic gate.",
+      "Sanger traces are public benchmark files rather than matched PTEN/GAPDH clinical amplicons (explicitly separated from Pillar 3).",
+      "Local specificity checks covered RefSeq PTEN/PTENP1 and GAPDH/GAPDHP1/63/72; full-genome NCBI Primer-BLAST should be run once before ordering wet-lab oligos.",
+      "gnomAD AF represents global allele frequency; ancestry-stratified FAF95 checks are recommended for population-specific clinical cohorts."
+    ]
+  },
+  "stage_metrics": {
+    "stage01": {
+      "BLOCKER": 0,
+      "MAJOR": 2,
+      "MINOR": 3
+    },
+    "stage02": {
+      "miqe_pass_targets": 51,
+      "total_targets": 64,
+      "eff_fail_90_110": 8,
+      "r2_fail_099": 3,
+      "ntc_clean": 50,
+      "ntc_late_warn": 8,
+      "ntc_fail": 6,
+      "median_p95_err_ddct_vs_pfaffl_pct": 11.88,
+      "max_p95_err_ddct_vs_pfaffl_pct": 44.79,
+      "worst_distorted_gene": "NTRK1",
+      "eff_pass_median_p95_err_pct": 11.33,
+      "eff_fail_median_p95_err_pct": 24.49,
+      "n_unk_valid": 366,
+      "n_mycn_high": 91,
+      "n_mycn_low": 91,
+      "cq_thr_vs_sdm_pearson_r": 0.9981,
+      "cq_thr_vs_sdm_median_abs_diff": 2.3273,
+      "null_perm_iters": 500,
+      "null_median_abs_log2fc": 0.2254,
+      "null_p95_abs_log2fc": 0.3203,
+      "null_mean_sig_frac_p01": 0.0095,
+      "ref_mycn_confound": [
+        {
+          "ref_gene": "ALUsq",
+          "cq_med_mycn_high": 11.402,
+          "cq_med_mycn_low": 11.731,
+          "delta_cq": -0.329,
+          "mwu_p": 0.038349259599967565
+        },
+        {
+          "ref_gene": "HPRT1",
+          "cq_med_mycn_high": 25.142,
+          "cq_med_mycn_low": 25.003,
+          "delta_cq": 0.139,
+          "mwu_p": 0.8603922071045171
+        },
+        {
+          "ref_gene": "HMBS",
+          "cq_med_mycn_high": 32.211,
+          "cq_med_mycn_low": 32.234,
+          "delta_cq": -0.023,
+          "mwu_p": 0.6705301486282819
+        },
+        {
+          "ref_gene": "UBC",
+          "cq_med_mycn_high": 23.119,
+          "cq_med_mycn_low": 22.508,
+          "delta_cq": 0.611,
+          "mwu_p": 0.002180756339654472
+        },
+        {
+          "ref_gene": "SDHA",
+          "cq_med_mycn_high": 27.58,
+          "cq_med_mycn_low": 28.43,
+          "delta_cq": -0.849,
+          "mwu_p": 0.1433911533626094
+        }
+      ]
+    },
+    "stage03": {
+      "total_traces": 8,
+      "forensic_class_counts": {
+        "INDEL_PHASE_SHIFT": 4,
+        "CLEAN_WT_OR_HOMOZYGOUS": 2,
+        "GLOBAL_LOW_QUALITY_FAIL": 1,
+        "MIXED_OR_TRAILING_NOISE": 1
+      },
+      "naive_q25_false_rejects_of_real_indels": [
+        "donor_example_knockin.ab1",
+        "heterozygous.ab1"
+      ],
+      "cas9_cut_validation": {
+        "good_example_edited.ab1": {
+          "control": "good_example_control.ab1",
+          "guide": "CCAGAGGCTGATGCTCACCA",
+          "strand": "-",
+          "cut_ctrl_bp": 237,
+          "cut_edit_bp": null,
+          "changepoint_bp": 234,
+          "offset_bp": -3
+        },
+        "donor_example_knockin.ab1": {
+          "control": "donor_example_control.ab1",
+          "guide": "AAGTGCAGCTCGTCCGGCGT",
+          "strand": "-",
+          "cut_ctrl_bp": 219,
+          "cut_edit_bp": null,
+          "changepoint_bp": 223,
+          "offset_bp": 4
+        }
+      },
+      "tracy_alignment_summary": [
+        {
+          "file": "input1_f.ab1",
+          "mode": "raw_untrimmed",
+          "strand": "+",
+          "score": 2166.0,
+          "aligned_bp": 1152,
+          "mismatches": 5,
+          "indels": 17,
+          "identity_pct": 98.09,
+          "error_rate_pct": 1.91
+        },
+        {
+          "file": "input1_f.ab1",
+          "mode": "mott_p0.05",
+          "strand": "+",
+          "score": 1994.0,
+          "aligned_bp": 1004,
+          "mismatches": 0,
+          "indels": 2,
+          "identity_pct": 99.8,
+          "error_rate_pct": 0.2
+        },
+        {
+          "file": "input1_f.ab1",
+          "mode": "mott_p0.01",
+          "strand": "+",
+          "score": 1680.0,
+          "aligned_bp": 840,
+          "mismatches": 0,
+          "indels": 0,
+          "identity_pct": 100.0,
+          "error_rate_pct": 0.0
+        },
+        {
+          "file": "input1_r.ab1",
+          "mode": "raw_untrimmed",
+          "strand": "-",
+          "score": 2204.0,
+          "aligned_bp": 1123,
+          "mismatches": 0,
+          "indels": 6,
+          "identity_pct": 99.47,
+          "error_rate_pct": 0.53
+        },
+        {
+          "file": "input1_r.ab1",
+          "mode": "mott_p0.05",
+          "strand": "-",
+          "score": 2031.0,
+          "aligned_bp": 1019,
+          "mismatches": 0,
+          "indels": 1,
+          "identity_pct": 99.9,
+          "error_rate_pct": 0.1
+        },
+        {
+          "file": "input1_r.ab1",
+          "mode": "mott_p0.01",
+          "strand": "-",
+          "score": 1980.0,
+          "aligned_bp": 990,
+          "mismatches": 0,
+          "indels": 0,
+          "identity_pct": 100.0,
+          "error_rate_pct": 0.0
+        }
+      ],
+      "max_null_phase_shift_fp_rate_pct": 0.0
+    },
+    "stage04": {
+      "panel_pairs": 9,
+      "overall_pass_pairs": 3,
+      "pten_mean_junction_pg_vulnerable_pct": 87.5,
+      "gapdh_mean_junction_pg_vulnerable_pct": 76.6,
+      "random_cds_null": [
+        {
+          "gene": "PTEN",
+          "n_random_cds_pairs": 500,
+          "n_pseudogene_cross_amp": 488,
+          "pct_pseudogene_cross_amp": 97.6
+        },
+        {
+          "gene": "GAPDH",
+          "n_random_cds_pairs": 500,
+          "n_pseudogene_cross_amp": 479,
+          "pct_pseudogene_cross_amp": 95.8
+        }
+      ],
+      "gnomad_exonic_variants_loaded": 3413,
+      "gnomad_primer_overlapping_snps": 206
+    }
+  }
+}

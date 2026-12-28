@@ -1,0 +1,149 @@
+{
+  "schema_version": "3.0",
+  "stage": "02_hypothesis_auditor",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 1,
+    "MINOR": 1
+  },
+  "blockers": [],
+  "summary_metrics": {
+    "miqe_pass_targets": 51,
+    "total_targets": 64,
+    "eff_fail_90_110": 8,
+    "r2_fail_099": 3,
+    "ntc_clean": 50,
+    "ntc_late_warn": 8,
+    "ntc_fail": 6,
+    "median_p95_err_ddct_vs_pfaffl_pct": 11.88,
+    "max_p95_err_ddct_vs_pfaffl_pct": 44.79,
+    "worst_distorted_gene": "NTRK1",
+    "eff_pass_median_p95_err_pct": 11.33,
+    "eff_fail_median_p95_err_pct": 24.49,
+    "n_unk_valid": 366,
+    "n_mycn_high": 91,
+    "n_mycn_low": 91,
+    "cq_thr_vs_sdm_pearson_r": 0.9981,
+    "cq_thr_vs_sdm_median_abs_diff": 2.3273,
+    "null_perm_iters": 500,
+    "null_median_abs_log2fc": 0.2254,
+    "null_p95_abs_log2fc": 0.3203,
+    "null_mean_sig_frac_p01": 0.0095,
+    "ref_mycn_confound": [
+      {
+        "ref_gene": "ALUsq",
+        "cq_med_mycn_high": 11.402,
+        "cq_med_mycn_low": 11.731,
+        "delta_cq": -0.329,
+        "mwu_p": 0.038349259599967565
+      },
+      {
+        "ref_gene": "HPRT1",
+        "cq_med_mycn_high": 25.142,
+        "cq_med_mycn_low": 25.003,
+        "delta_cq": 0.139,
+        "mwu_p": 0.8603922071045171
+      },
+      {
+        "ref_gene": "HMBS",
+        "cq_med_mycn_high": 32.211,
+        "cq_med_mycn_low": 32.234,
+        "delta_cq": -0.023,
+        "mwu_p": 0.6705301486282819
+      },
+      {
+        "ref_gene": "UBC",
+        "cq_med_mycn_high": 23.119,
+        "cq_med_mycn_low": 22.508,
+        "delta_cq": 0.611,
+        "mwu_p": 0.002180756339654472
+      },
+      {
+        "ref_gene": "SDHA",
+        "cq_med_mycn_high": 27.58,
+        "cq_med_mycn_low": 28.43,
+        "delta_cq": -0.849,
+        "mwu_p": 0.1433911533626094
+      }
+    ]
+  },
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 51,
+      "FRAGILE": 7,
+      "ARTIFACT_OR_CONFOUNDED": 6
+    },
+    "non_robust_entities": [
+      {
+        "id": "ALUsq",
+        "label": "E=568.75%, R2=0.65455, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "CAMTA1",
+        "label": "E=86.85%, R2=0.99668, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "CDKN3",
+        "label": "E=87.31%, R2=0.99825, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "TYMS",
+        "label": "E=87.38%, R2=0.99809, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "PMP22",
+        "label": "E=87.89%, R2=0.99667, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "NTRK1",
+        "label": "E=88.16%, R2=0.9982, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "MCM2",
+        "label": "E=88.86%, R2=0.99342, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "BIRC5",
+        "label": "E=89.04%, R2=0.98907, NTC_CLEAN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "DPYSL3",
+        "label": "E=91.88%, R2=0.99879, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PAICS",
+        "label": "E=92.03%, R2=0.9972, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "MAP2K4",
+        "label": "E=92.7%, R2=0.99681, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PRDM2",
+        "label": "E=95.75%, R2=0.98642, NTC_LATE_WARN",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "NM23A",
+        "label": "E=100.88%, R2=0.99118, NTC_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      }
+    ],
+    "untested_space": [
+      "No per-patient clinical survival/MYCN-FISH status labels accompany the raw Vermeulen fluorescence export; MYCN quartiles are an expression proxy.",
+      "GTEx v10 reflects non-diseased adult tissues rather than pediatric neuroblastoma tumor biology.",
+      "No-RT controls are absent from the Vermeulen plates; genomic DNA exclusion is audited in Stage 04 via exon-spanning primer checks."
+    ]
+  }
+}

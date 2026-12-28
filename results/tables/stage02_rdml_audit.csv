@@ -1,0 +1,5 @@
+file,instrument_assay,key_metric,ntc_or_qc_status,miqe_verdict
+stepone_std.rdml,StepOne RNase P (5-pt STD),"slope=-3.477, E=93.9%, R²=0.9995","NTC Cq=[40.0, 40.0, 40.0]",PASS
+BioRad_qPCR_melt.rdml,Bio-Rad EvaGreen Melt Curve,"single_peaks=1/24, Tm=57.00±6.78°C",H2O NTC plotted in Fig 1D,WARN_MULTIPEAK
+QPCRCourseApril2015_plate_1_.rdml,QPCRCourse (SCX/ANF/cTNI/GAPDH/HPRT),"n=17, r(GAPDH,HPRT)=0.034, SD(ΔCq)=4.28","34 unkn samples, no NTC tag",WARN_REF_DRIFT
+lc96_bACTXY.rdml,LightCycler 96 4-plex (bACT/X/Y/IPC),"96 reactions, 19,200 raw fluorescence points",5 STD + 6 unkn + 1 NTP,PASS_INFO

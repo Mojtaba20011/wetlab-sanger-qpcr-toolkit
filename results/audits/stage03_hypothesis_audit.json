@@ -1,0 +1,136 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_hypothesis_auditor_sanger",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 1
+  },
+  "blockers": [],
+  "summary_metrics": {
+    "total_traces": 8,
+    "forensic_class_counts": {
+      "INDEL_PHASE_SHIFT": 4,
+      "CLEAN_WT_OR_HOMOZYGOUS": 2,
+      "GLOBAL_LOW_QUALITY_FAIL": 1,
+      "MIXED_OR_TRAILING_NOISE": 1
+    },
+    "naive_q25_false_rejects_of_real_indels": [
+      "donor_example_knockin.ab1",
+      "heterozygous.ab1"
+    ],
+    "cas9_cut_validation": {
+      "good_example_edited.ab1": {
+        "control": "good_example_control.ab1",
+        "guide": "CCAGAGGCTGATGCTCACCA",
+        "strand": "-",
+        "cut_ctrl_bp": 237,
+        "cut_edit_bp": null,
+        "changepoint_bp": 234,
+        "offset_bp": -3
+      },
+      "donor_example_knockin.ab1": {
+        "control": "donor_example_control.ab1",
+        "guide": "AAGTGCAGCTCGTCCGGCGT",
+        "strand": "-",
+        "cut_ctrl_bp": 219,
+        "cut_edit_bp": null,
+        "changepoint_bp": 223,
+        "offset_bp": 4
+      }
+    },
+    "tracy_alignment_summary": [
+      {
+        "file": "input1_f.ab1",
+        "mode": "raw_untrimmed",
+        "strand": "+",
+        "score": 2166.0,
+        "aligned_bp": 1152,
+        "mismatches": 5,
+        "indels": 17,
+        "identity_pct": 98.09,
+        "error_rate_pct": 1.91
+      },
+      {
+        "file": "input1_f.ab1",
+        "mode": "mott_p0.05",
+        "strand": "+",
+        "score": 1994.0,
+        "aligned_bp": 1004,
+        "mismatches": 0,
+        "indels": 2,
+        "identity_pct": 99.8,
+        "error_rate_pct": 0.2
+      },
+      {
+        "file": "input1_f.ab1",
+        "mode": "mott_p0.01",
+        "strand": "+",
+        "score": 1680.0,
+        "aligned_bp": 840,
+        "mismatches": 0,
+        "indels": 0,
+        "identity_pct": 100.0,
+        "error_rate_pct": 0.0
+      },
+      {
+        "file": "input1_r.ab1",
+        "mode": "raw_untrimmed",
+        "strand": "-",
+        "score": 2204.0,
+        "aligned_bp": 1123,
+        "mismatches": 0,
+        "indels": 6,
+        "identity_pct": 99.47,
+        "error_rate_pct": 0.53
+      },
+      {
+        "file": "input1_r.ab1",
+        "mode": "mott_p0.05",
+        "strand": "-",
+        "score": 2031.0,
+        "aligned_bp": 1019,
+        "mismatches": 0,
+        "indels": 1,
+        "identity_pct": 99.9,
+        "error_rate_pct": 0.1
+      },
+      {
+        "file": "input1_r.ab1",
+        "mode": "mott_p0.01",
+        "strand": "-",
+        "score": 1980.0,
+        "aligned_bp": 990,
+        "mismatches": 0,
+        "indels": 0,
+        "identity_pct": 100.0,
+        "error_rate_pct": 0.0
+      }
+    ],
+    "max_null_phase_shift_fp_rate_pct": 0.0
+  },
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 6,
+      "ARTIFACT_OR_CONFOUNDED": 1,
+      "FRAGILE": 1
+    },
+    "non_robust_entities": [
+      {
+        "id": "low_quality_control.ab1",
+        "label": "GLOBAL_LOW_QUALITY_FAIL",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "input1_f.ab1",
+        "label": "MIXED_OR_TRAILING_NOISE",
+        "verdict": "FRAGILE"
+      }
+    ],
+    "untested_space": [
+      "Galaxy tracy reference1.fasta is viral (MT121216.1, Pangolin coronavirus), so human Ensembl VEP annotation is intentionally reserved for Stage 04 human genes (PTEN/GAPDH/TP53).",
+      "Full multi-allele ICE/TIDE linear-regression deconvolution into exact indel percentage histograms is beyond the Phase-Shift forensic gate.",
+      "Sanger traces are public benchmark files rather than matched PTEN/GAPDH clinical amplicons (explicitly separated from Pillar 3)."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+file,observed_delta_r,null_p95_delta_r,empirical_p,null_phase_shift_fp_rate_pct
+heterozygous.ab1,0.5162,0.165,0.002,0.0
+donor_example_control.ab1,0.0143,0.0595,0.98,0.0
+donor_example_knockin.ab1,0.5848,0.141,0.002,0.0
+good_example_control.ab1,0.0094,0.0348,0.8323,0.0
+good_example_edited.ab1,0.422,0.1155,0.002,0.0
+low_quality_control.ab1,0.1967,0.1072,0.002,0.0
+input1_f.ab1,0.3593,0.0999,0.002,0.0
+input1_r.ab1,0.3938,0.0927,0.002,0.0

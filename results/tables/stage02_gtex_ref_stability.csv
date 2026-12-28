@@ -1,0 +1,9 @@
+gene,role,gencode_id,n_tissues,median_tpm,min_tpm,max_tpm,p10_tpm,p90_tpm,pct_tissues_tpm_ge_5,log2_tpm_sd,log2_tpm_cv,top_tissue,top_tissue_tpm,max_to_min_ratio
+GAPDH,Classic_ref,ENSG00000111640.15,54,1481.9,199.38,8886.82,1008.71,2288.81,100.0,0.8214,0.0776,Cells_EBV-transformed_lymphocytes,8886.82,44.57
+UBC,Vermeulen_mRNA_ref,ENSG00000150991.16,54,300.41,82.1,653.46,147.07,543.22,100.0,0.7064,0.0864,Cervix_Ectocervix,653.46,7.96
+SDHA,Vermeulen_mRNA_ref,ENSG00000073578.18,54,89.12,28.13,272.95,49.59,132.04,100.0,0.6217,0.0966,Heart_Left_Ventricle,272.95,9.7
+ACTB,Classic_ref,ENSG00000075624.17,54,1481.37,267.5,8062.34,668.65,5734.38,100.0,1.2762,0.1198,Cells_EBV-transformed_lymphocytes,8062.34,30.14
+HMBS,Vermeulen_mRNA_ref,ENSG00000256269.11,54,8.42,4.35,24.83,4.96,11.92,87.0,0.4832,0.1498,Cells_EBV-transformed_lymphocytes,24.83,5.7
+HPRT1,Vermeulen_mRNA_ref,ENSG00000165704.15,54,25.1,11.78,132.3,15.86,67.38,100.0,0.8133,0.1665,Cells_EBV-transformed_lymphocytes,132.3,11.23
+PTEN,Pillar3_target,ENSG00000171862.12,54,20.76,7.69,56.11,9.55,44.92,100.0,0.8267,0.1852,Cells_EBV-transformed_lymphocytes,56.11,7.3
+TP53,Pillar3_target,ENSG00000141510.18,54,14.86,2.04,77.48,3.24,30.41,74.1,1.1681,0.3151,Cells_EBV-transformed_lymphocytes,77.48,37.97

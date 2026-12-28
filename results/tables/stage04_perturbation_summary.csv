@@ -1,0 +1,3 @@
+gene,n_random_cds_pairs,n_pseudogene_cross_amp,pct_pseudogene_cross_amp
+PTEN,500,488,97.6
+GAPDH,500,479,95.8

@@ -1,0 +1,74 @@
+{
+  "schema_version": "3.0",
+  "stage": "04_hypothesis_auditor_primers",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "summary_metrics": {
+    "panel_pairs": 9,
+    "overall_pass_pairs": 3,
+    "pten_mean_junction_pg_vulnerable_pct": 87.5,
+    "gapdh_mean_junction_pg_vulnerable_pct": 76.6,
+    "random_cds_null": [
+      {
+        "gene": "PTEN",
+        "n_random_cds_pairs": 500,
+        "n_pseudogene_cross_amp": 488,
+        "pct_pseudogene_cross_amp": 97.6
+      },
+      {
+        "gene": "GAPDH",
+        "n_random_cds_pairs": 500,
+        "n_pseudogene_cross_amp": 479,
+        "pct_pseudogene_cross_amp": 95.8
+      }
+    ],
+    "gnomad_exonic_variants_loaded": 3413,
+    "gnomad_primer_overlapping_snps": 206
+  },
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 3,
+      "ARTIFACT_OR_CONFOUNDED": 6
+    },
+    "non_robust_entities": [
+      {
+        "id": "PTEN_P1_Naive_SingleExon",
+        "label": "gdna=False, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "PTEN_P2_Naive_JunctionOnly",
+        "label": "gdna=True, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "GAPDH_P1_Naive_SingleExon",
+        "label": "gdna=False, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "GAPDH_P2_Naive_JunctionOnly",
+        "label": "gdna=True, pg=False, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "TP53_P1_Naive_SingleExon",
+        "label": "gdna=False, pg=True, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      },
+      {
+        "id": "TP53_P2_ShortIntron_Trap",
+        "label": "gdna=False, pg=True, gnomad=True",
+        "verdict": "ARTIFACT_OR_CONFOUNDED"
+      }
+    ],
+    "untested_space": [
+      "Local specificity checks covered RefSeq PTEN/PTENP1 and GAPDH/GAPDHP1/63/72; full-genome NCBI Primer-BLAST should be run once before ordering wet-lab oligos.",
+      "gnomAD AF represents global allele frequency; ancestry-stratified FAF95 checks are recommended for population-specific clinical cohorts."
+    ]
+  }
+}

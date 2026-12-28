@@ -1,0 +1,9 @@
+source_group,file,raw_len_bp,phred_mean_raw,phred_median_raw,mott_p05_start,mott_p05_end,mott_p05_len_bp,mott_p05_retained_pct,mott_p05_q_mean,mott_p01_len_bp,mott_p01_retained_pct,mott_p01_q_mean,core_het_peaks_20,core_het_peaks_25,core_het_peaks_33,core_het_frac_25,changepoint_bp,upstream_q_mean,downstream_q_mean,upstream_r_mean,downstream_r_mean,delta_r,downstream_het_frac,null_empirical_p,naive_q25_qc,forensic_class
+synthego_ice,donor_example_control.ab1,679,56.29,62.0,16,660,644,94.8,58.57,644,94.8,58.57,4,1,1,0.0016,582,60.05,52.87,0.0368,0.051,0.0143,0.0149,0.98,PASS_HIGH_Q,CLEAN_WT_OR_HOMOZYGOUS
+synthego_ice,good_example_control.ab1,330,53.78,59.0,9,330,321,97.3,55.11,307,93.0,56.27,4,1,1,0.0037,246,58.03,54.11,0.0578,0.0672,0.0094,0.0185,0.8323,PASS_HIGH_Q,CLEAN_WT_OR_HOMOZYGOUS
+synthego_ice,low_quality_control.ab1,797,19.46,18.0,17,519,502,63.0,23.35,68,8.5,26.59,619,559,474,0.7585,713,20.49,13.85,0.4365,0.6332,0.1967,0.8889,0.002,FAIL_LOW_Q,GLOBAL_LOW_QUALITY_FAIL
+synthego_ice,donor_example_knockin.ab1,694,25.52,17.0,19,503,484,69.7,31.26,176,25.4,55.24,399,381,355,0.6009,223,52.1,15.9,0.0535,0.6383,0.5848,0.875,0.002,FAIL_LOW_Q,INDEL_PHASE_SHIFT
+synthego_ice,good_example_edited.ab1,333,37.58,46.0,11,272,261,78.4,44.74,218,65.5,50.14,88,74,58,0.2711,234,50.78,15.06,0.1186,0.5406,0.422,0.8986,0.002,PASS_HIGH_Q,INDEL_PHASE_SHIFT
+sangerseqr,heterozygous.ab1,605,18.8,14.0,25,209,184,30.4,33.96,101,16.7,38.36,297,291,281,0.5339,208,34.22,13.59,0.1275,0.6437,0.5162,0.775,0.002,FAIL_LOW_Q,INDEL_PHASE_SHIFT
+tracy,input1_r.ab1,1125,48.52,58.0,12,1030,1018,90.5,52.15,990,88.0,52.85,219,173,130,0.1624,1037,52.17,15.43,0.108,0.5018,0.3938,0.8276,0.002,PASS_HIGH_Q,INDEL_PHASE_SHIFT
+tracy,input1_f.ab1,1141,40.31,44.0,28,1030,1002,87.8,44.16,840,73.6,48.43,365,300,227,0.2775,1023,44.34,13.7,0.1758,0.5351,0.3593,0.8,0.002,PASS_HIGH_Q,MIXED_OR_TRAILING_NOISE

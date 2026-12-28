@@ -1,0 +1,11 @@
+comparison,v_value,below_015,mode
+V2/3,0.687,False,all_5_refs_realE
+V3/4,0.5275,False,all_5_refs_realE
+V4/5,0.5158,False,all_5_refs_realE
+V2/3,0.687,False,mrna_4_refs_realE
+V3/4,0.5275,False,mrna_4_refs_realE
+V2/3,0.5611,False,all_5_refs_naiveE2
+V3/4,0.5251,False,all_5_refs_naiveE2
+V4/5,0.4168,False,all_5_refs_naiveE2
+V2/3,0.7148,False,mrna_4_refs_naiveE2
+V3/4,0.5378,False,mrna_4_refs_naiveE2

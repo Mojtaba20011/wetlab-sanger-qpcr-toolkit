@@ -1,0 +1,9 @@
+source_group,file,bytes,seq_len_bp,n_ambig_N,has_DATA9_12,trace_len_max,has_PBAS2,has_PLOC2,has_PCON2,phred_mean,phred_median,q20_fraction,q30_fraction,leading_lowq_bp,trailing_lowq_bp
+sangerseqr,heterozygous.ab1,328003,605,0,True,16215,True,True,True,18.8,14.0,0.3273,0.205,27,3
+synthego_ice,donor_example_control.ab1,209831,679,13,True,8140,True,True,True,56.29,62.0,0.9543,0.944,13,0
+synthego_ice,donor_example_knockin.ab1,212915,694,27,True,8226,True,True,True,25.52,17.0,0.3948,0.2781,19,1
+synthego_ice,good_example_control.ab1,169741,330,6,True,3962,True,True,True,53.78,59.0,0.9333,0.9152,13,1
+synthego_ice,good_example_edited.ab1,170165,333,8,True,4006,True,True,True,37.58,46.0,0.7057,0.6216,11,1
+synthego_ice,low_quality_control.ab1,222838,797,33,True,9533,True,True,True,19.46,18.0,0.4015,0.1744,17,5
+tracy,input1_f.ab1,317727,1141,0,True,14226,True,True,True,40.31,44.0,0.8291,0.709,14,11
+tracy,input1_r.ab1,315062,1125,0,True,13943,True,True,True,48.52,58.0,0.9084,0.8329,13,7

@@ -1,0 +1,8 @@
+pmid,first_author,year,journal,doi,title,pubmed_url
+19515614,Vermeulen J,2009,The Lancet. Oncology,10.1016/S1470-2045(09)70154-8,Predicting outcomes for children with neuroblastoma using a multigene-expression signature: a retrospective SIOPEN/COG/GPOH study,https://pubmed.ncbi.nlm.nih.gov/19515614/
+22975077,Ruijter JM,2013,"Methods (San Diego, Calif.)",10.1016/j.ymeth.2012.08.011,"Evaluation of qPCR curve analysis methods for reliable biomarker discovery: bias, resolution, precision, and implications",https://pubmed.ncbi.nlm.nih.gov/22975077/
+19246619,Bustin SA,2009,Clinical chemistry,10.1373/clinchem.2008.112797,The MIQE guidelines: minimum information for publication of quantitative real-time PCR experiments,https://pubmed.ncbi.nlm.nih.gov/19246619/
+11328886,Pfaffl MW,2001,Nucleic acids research,,A new mathematical model for relative quantification in real-time RT-PCR,https://pubmed.ncbi.nlm.nih.gov/11328886/
+12184808,Vandesompele J,2002,Genome biology,,Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple internal control genes,https://pubmed.ncbi.nlm.nih.gov/12184808/
+25160973,Hill JT,2014,Developmental dynamics : an official publication of the American Association of Anatomists,10.1002/dvdy.24183,Poly peak parser: Method and software for identification of unknown indels using sanger sequencing of polymerase chain reaction products,https://pubmed.ncbi.nlm.nih.gov/25160973/
+32171249,Rausch T,2020,BMC genomics,10.1186/s12864-020-6635-8,"Tracy: basecalling, alignment, assembly and deconvolution of sanger chromatogram trace files",https://pubmed.ncbi.nlm.nih.gov/32171249/

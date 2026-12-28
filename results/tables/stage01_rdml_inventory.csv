@@ -1,0 +1,6 @@
+file,bytes,rdml_version,n_targets,targets_preview,n_samples,sample_types,n_reactions,n_adp_points,n_mdp_points,n_precomputed_cq,has_std_samples,has_ntc_samples
+1507AA03.rdml,74520,1.0,384,RNU24;hsa-mir-200a#;hsa-mir-139;hsa-mir-145;hsa-let-7b;hsa-mir-339...,18,"{""unkn"": 18}",6912,0,0,6912,False,False
+BioRad_qPCR_melt.rdml,74510,1.1,4,EvaGreen;Cy5;Cy5-2;Cy5-2_rr,5,"{""ntc"": 1, ""pos"": 3, ""unkn"": 1}",60,2460,3660,26,False,True
+lc96_bACTXY.rdml,379603,1.1,8,FAM@30116ec1-44f6-4c9c-9c69-5d6f00226d4e;Hex@69b0b5cd-591c-4012-a995-7a8b53861548;Texas Red@7797a698-1b2d-4819-bf7d-1188f2c8ca7f;Cy5@c16f36ee-8636-40d2-ae72-b00d3b2eb89d;FAM@bACT;Hex@X...,12,"{""ntp"": 1, ""std"": 5, ""unkn"": 6}",96,19200,0,384,True,False
+QPCRCourseApril2015_plate_1_.rdml,61184,1.2,6,SCX;ANF;cTNI;GAPDH;HPRT;mQ,34,"{""unkn"": 34}",288,12960,0,288,False,False
+stepone_std.rdml,8740,1.0,1,RNase P,8,"{""ntc"": 1, ""std"": 5, ""unkn"": 2}",24,960,0,24,True,True

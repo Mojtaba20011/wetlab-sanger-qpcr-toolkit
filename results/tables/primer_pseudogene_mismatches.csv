@@ -1,0 +1,13 @@
+pair_id,gene,pseudogene,fwd_strand,fwd_total_mm,fwd_mm_3p_5nt,fwd_mm_term1,rev_strand,rev_total_mm,rev_mm_3p_5nt,rev_mm_term1,pg_convergent_short_amp,pg_amp_len_bp,pg_blocked
+PTEN_P1_Naive_SingleExon,PTEN,PTENP1,+,0,0,0,-,0,0,0,True,121,False
+PTEN_P2_Naive_JunctionOnly,PTEN,PTENP1,+,0,0,0,-,0,0,0,True,101,False
+PTEN_P3_Rescued_AntiPseudogene,PTEN,PTENP1,+,1,1,1,-,0,0,0,True,216,True
+GAPDH_P1_Naive_SingleExon,GAPDH,GAPDHP1,+,0,0,0,-,1,0,0,True,106,False
+GAPDH_P1_Naive_SingleExon,GAPDH,GAPDHP63,+,1,1,0,-,1,1,1,True,106,True
+GAPDH_P1_Naive_SingleExon,GAPDH,GAPDHP72,+,6,5,1,-,2,0,0,True,109,True
+GAPDH_P2_Naive_JunctionOnly,GAPDH,GAPDHP1,-,7,0,0,-,7,1,0,False,-1,True
+GAPDH_P2_Naive_JunctionOnly,GAPDH,GAPDHP63,+,2,0,0,-,0,0,0,True,191,False
+GAPDH_P2_Naive_JunctionOnly,GAPDH,GAPDHP72,+,4,0,0,-,1,0,0,True,190,False
+GAPDH_P3_Rescued_AntiPseudogene,GAPDH,GAPDHP1,+,7,2,1,-,7,1,0,False,-1,True
+GAPDH_P3_Rescued_AntiPseudogene,GAPDH,GAPDHP63,+,3,1,1,-,0,0,0,True,191,True
+GAPDH_P3_Rescued_AntiPseudogene,GAPDH,GAPDHP72,+,4,2,1,-,1,0,0,True,190,True
