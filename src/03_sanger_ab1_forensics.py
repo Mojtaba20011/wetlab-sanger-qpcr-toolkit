@@ -683,9 +683,10 @@ def build_fig2(
         cp = trace_cache[fname]["ps"]["changepoint_idx"]
         if fname != "low_quality_control.ab1" and 0 <= cp < len(r_pct):
             ax_b.scatter([cp], [r_pct.iloc[cp]], s=65, color=col, edgecolor="white", linewidth=0.9, zorder=5)
-            ox, oy = (-62, -2) if "heterozygous" in fname else (8, -14)
+            ox, oy = (-62, -6) if "heterozygous" in fname else (10, -14)
             ax_b.annotate(f"CP={cp} bp", (cp, r_pct.iloc[cp]), xytext=(ox, oy), textcoords="offset points",
                           fontsize=7.0, fontweight="bold", color=col,
+                          bbox={"boxstyle": "round,pad=0.15", "facecolor": "white", "edgecolor": "none", "alpha": 0.85},
                           arrowprops={"arrowstyle": "-", "color": col, "lw": 0.6})
     ax_b.axhline(25, ls="--", lw=1.0, color="#4a5568", label="25% het-peak threshold")
     ax_b.set_xlabel("Basecall Position (bp)")
@@ -750,7 +751,7 @@ def build_fig2(
         "input1_f.ab1": (-32, -16),
         "good_example_edited.ab1": (7, 8),
         "donor_example_knockin.ab1": (-92, -3),
-        "heterozygous.ab1": (-52, 12),
+        "heterozygous.ab1": (10, -4),
         "low_quality_control.ab1": (8, 5),
     }
     for _, r in qc_df.iterrows():

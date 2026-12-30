@@ -444,122 +444,239 @@ def build_html_report(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wet-Lab Sanger &amp; RT-qPCR Forensic Toolkit — Audited Report</title>
+  <title>Wet-Lab Sanger and RT-qPCR Forensic Toolkit: Audited Report</title>
   <style>
-    :root {{ --bg:#f8fafc; --card:#ffffff; --ink:#1a202c; --muted:#4a5568; --line:#e2e8f0; --pass:#22543d; --pass-bg:#c6f6d5; --warn:#9c4221; --warn-bg:#feebc8; --fail:#9b2c2c; --fail-bg:#fed7d7; --accent:#2b6cb0; }}
-    * {{ box-sizing: border-box; }}
-    body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }}
-    .wrap {{ max-width:1240px; margin:0 auto; padding:28px 20px 60px; }}
-    header {{ background:linear-gradient(135deg,#1a365d,#2b6cb0); color:#fff; padding:30px 32px; border-radius:12px; margin-bottom:24px; }}
-    header h1 {{ margin:0 0 8px; font-size:1.75rem; }}
-    header p {{ margin:0; opacity:0.92; font-size:0.98rem; }}
-    .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:24px; }}
-    .kpi {{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }}
-    .kpi .v {{ font-size:1.45rem; font-weight:700; color:var(--accent); }}
-    .kpi .l {{ font-size:0.82rem; color:var(--muted); margin-top:4px; }}
-    section {{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin-bottom:20px; }}
-    h2 {{ margin:0 0 12px; font-size:1.25rem; color:#1a365d; border-bottom:2px solid var(--line); padding-bottom:6px; }}
-    h3 {{ margin:18px 0 8px; font-size:1.02rem; color:#2d3748; }}
-    figure {{ margin:14px 0 8px; text-align:center; }}
-    figure img {{ max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }}
-    figcaption {{ font-size:0.84rem; color:var(--muted); margin-top:6px; }}
-    table {{ width:100%; border-collapse:collapse; font-size:0.82rem; margin:10px 0 6px; }}
-    th, td {{ border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:middle; }}
-    th {{ background:#edf2f7; font-weight:600; color:#1a202c; }}
-    tr:nth-child(even) td {{ background:#f8fafc; }}
-    .scroll {{ overflow-x:auto; }}
-    .badge {{ display:inline-block; padding:2px 7px; border-radius:4px; font-size:0.74rem; font-weight:700; }}
-    .badge-pass {{ background:var(--pass-bg); color:var(--pass); }}
-    .badge-warn {{ background:var(--warn-bg); color:var(--warn); }}
-    .badge-fail {{ background:var(--fail-bg); color:var(--fail); }}
-    .callout {{ background:#fffaf0; border-left:4px solid #d97706; padding:12px 16px; border-radius:6px; font-size:0.9rem; margin:12px 0; }}
-    code {{ background:#edf2f7; padding:1px 4px; border-radius:3px; font-size:0.82em; }}
-    a {{ color:var(--accent); text-decoration:none; }}
-    a:hover {{ text-decoration:underline; }}
-    footer {{ text-align:center; font-size:0.8rem; color:var(--muted); margin-top:28px; }}
+    *, *::before, *::after {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
+    body {{
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      color: #4f4f4f;
+      background: #e7e7e7;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin: 0 auto;
+      padding: 44px 22px 56px;
+      max-width: 760px;
+    }}
+    a {{ color: #d5000d; text-decoration: none; }}
+    a:hover {{ color: #c5000c; text-decoration: underline; }}
+    h1, h2, h3 {{ color: #303030; font-weight: bold; line-height: 1.25; }}
+    h1 {{ font-size: 30px; margin: 0 0 12px; }}
+    h2 {{ font-size: 22px; margin: 34px 0 10px; scroll-margin-top: 18px; }}
+    h3 {{ font-size: 17px; margin: 22px 0 8px; }}
+    p {{ margin: 10px 0 16px; text-align: justify; text-justify: inter-word; }}
+    b, strong {{ font-weight: bold; color: #303030; }}
+    code {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      color: #222;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-shadow: none;
+    }}
+    .doc-title-block {{ text-align: center; margin-bottom: 26px; }}
+    .doc-title-block h1 {{ text-align: center; margin-bottom: 14px; }}
+    .doc-author {{ font-size: 15px; color: #303030; margin: 4px 0; }}
+    .doc-affiliation {{ font-size: 14px; color: #555; margin: 2px 0; }}
+    .doc-date {{ font-size: 14px; color: #555; margin: 12px 0 0; }}
+    .print-link {{
+      margin-left: 10px; cursor: pointer; background: none; border: none;
+      padding: 0; font: inherit; color: #d5000d; text-shadow: none;
+    }}
+    .print-link:hover {{ color: #c5000c; text-decoration: underline; }}
+    .toc {{ margin: 18px 0 28px; }}
+    .toc-links {{ line-height: 1.7; font-size: 15px; }}
+    .alert {{
+      padding: 12px 16px; margin: 18px 0 22px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      border: 1px solid #bababa; border-radius: 4px;
+      color: #444; background-color: #f8f8f8;
+      font-size: 15px; line-height: 1.55; text-align: justify; text-justify: inter-word;
+    }}
+    .scroll {{ width: 100%; overflow-x: auto; margin: 12px 0 22px; }}
+    table {{
+      width: 100%; border-collapse: collapse; border: 2px solid #d4d4d4;
+      background: #f4f4f4; font-size: 12.5px; font-variant-numeric: tabular-nums; text-shadow: none;
+    }}
+    th, td {{ border: 2px solid #dcdcdc; padding: 6px 7px; text-align: center; color: #303030; vertical-align: middle; }}
+    th {{ font-weight: 700; background: #ebebeb; white-space: nowrap; }}
+    tbody tr:hover td {{ background: #ffffff; }}
+    table.summary-grid .val {{ font-size: 15px; font-weight: bold; }}
+    figure {{ margin: 22px 0 26px; padding: 10px; background: #f8f8f8; border: 2px solid #d4d4d4; text-align: center; }}
+    figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; background: #ffffff; cursor: zoom-in; }}
+    figcaption {{ font-size: 13.5px; color: #4f4f4f; margin-top: 8px; text-align: left; line-height: 1.48; }}
+    .badge {{
+      display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700;
+      white-space: nowrap; border: 1px solid #bababa; background: #eeeeee; color: #303030;
+    }}
+    .badge-pass {{ border-color: #6b8e78; background: #e8f0eb; color: #21402d; }}
+    .badge-warn {{ border-color: #a68f5e; background: #f3eee1; color: #4d3d19; }}
+    .badge-fail {{ border-color: #a66c6c; background: #f3e6e6; color: #5c1f1f; }}
+    ul {{ margin: 8px 0 18px; padding-left: 20px; }}
+    ul li {{ margin-bottom: 6px; font-size: 14.5px; }}
+    footer {{ margin-top: 38px; padding-top: 16px; border-top: 1px solid #c6c6c6; font-size: 13px; color: #666; text-align: center; }}
+    .lightbox {{
+      position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+      background: rgba(30, 30, 30, 0.88); padding: 20px; text-shadow: none;
+    }}
+    .lightbox.open {{ display: flex; }}
+    .lightbox-inner {{
+      max-width: 94vw; max-height: 92vh; background: #f8f8f8; border: 2px solid #bababa;
+      border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative;
+    }}
+    .lightbox-inner img {{ max-width: 100%; max-height: 76vh; object-fit: contain; background: #ffffff; cursor: zoom-out; }}
+    .lightbox-caption {{ font-size: 13.5px; color: #303030; line-height: 1.45; }}
+    .lightbox-close {{
+      position: absolute; top: -13px; right: -13px; width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid #999; background: #f8f8f8; color: #303030; font-size: 18px; line-height: 1; cursor: pointer;
+    }}
+    @media (max-width: 600px) {{
+      body {{ padding: 24px 14px 40px; font-size: 15px; }}
+      h1 {{ font-size: 24px; }}
+      h2 {{ font-size: 19px; }}
+      p, .alert {{ text-align: left; }}
+    }}
+    @media print {{
+      body {{ background: #ffffff; color: #000000; text-shadow: none; max-width: none; padding: 0; font-size: 9.5pt; }}
+      .print-link, .lightbox {{ display: none !important; }}
+      figure, .alert, .scroll, tr {{ break-inside: avoid; }}
+      h2, h3 {{ break-after: avoid; }}
+      a {{ color: #000000; text-decoration: none; }}
+    }}
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Wet-Lab Sanger &amp; RT-qPCR Forensic Toolkit</h1>
-    <p>MIQE-Compliant qPCR (Pfaffl &amp; geNorm) &bull; Sanger <code>.ab1</code> Phase-Shift Forensics &bull; Anti-Pseudogene &amp; <code>gnomAD v4</code> Primer Audit</p>
-  </header>
 
-  <div class="kpis">
-    <div class="kpi"><div class="v">{n_files}/{n_files} OK</div><div class="l">Stage 01 Raw Files ({total_mb:.2f} MB, 0 Blockers)</div></div>
-    <div class="kpi"><div class="v">{s2m['miqe_pass_targets']}/{s2m['total_targets']} PASS</div><div class="l">Vermeulen/Ruijter MIQE Targets (H1 ROBUST)</div></div>
-    <div class="kpi"><div class="v">{s2m['max_p95_err_ddct_vs_pfaffl_pct']:.2f}%</div><div class="l">Max Naive 2<sup>&minus;&Delta;&Delta;Ct</sup> p95 Error ({s2m['worst_distorted_gene']})</div></div>
-    <div class="kpi"><div class="v">4 Indel / 1 Fail</div><div class="l">Sanger .ab1 Classification (0.00% Null FP)</div></div>
-    <div class="kpi"><div class="v">{s4m['overall_pass_pairs']}/{s4m['panel_pairs']} PASS</div><div class="l">Rescued Primer Pairs (6/9 Traps Caught)</div></div>
-  </div>
-
-  <section>
-    <h2>Executive Summary &amp; Stage 05 Triage</h2>
-    <p>This standalone report consolidates all verified outputs from Stages <code>01</code>&ndash;<code>05</code>. Every metric, table, and figure is generated directly from raw public benchmarks (Vermeulen 2009 / Ruijter 2013, 5 RDML archives, 8 Sanger <code>.ab1</code> traces, NCBI RefSeq transcripts &amp; processed pseudogenes), cross-validated against <strong>GTEx v10</strong> (54 tissues), <strong>Ensembl GRCh38 MANE Select</strong>, <strong>gnomAD v4</strong> (3,413 exonic variants), and <strong>PubMed</strong> (7 DOI-verified primary citations).</p>
-    <figure>
-      <img src="figures/fig4_wetlab_triage_summary.png" alt="Figure 4: Integrated Wet-Lab Forensic Triage Summary" />
-      <figcaption><strong>Figure 4.</strong> Integrated cross-pillar QC funnel, measured cost of naive wet-lab shortcuts, null calibration audit, and ready-to-use rescued wet-lab prescription. <a href="figures/fig4_wetlab_triage_summary.svg">[Editable Vector SVG]</a></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Stage 01 &mdash; Input Integrity &amp; Metadata Forensics (<code>BLOCKER = 0</code>)</h2>
-    <div class="callout"><strong>Silent Join Trap Caught:</strong> All <code>192</code> NTC (<code>water</code>) wells across <code>64</code> Vermeulen plates (<code>P20/P22/P24</code>) carried <code>target = NaN</code> in <code>reactions.csv.gz</code>; a naive inner join silently drops 100% of NTC controls. Deterministically recovered from <code>plate</code> (0 mismatches across 24,384 non-NTC wells). Sole 45-cycle plate: <code>ALUsq</code> (<code>384 &times; 5 = 1,920</code> rows difference).</div>
-    <figure>
-      <img src="figures/fig0_stage01_input_forensics.png" alt="Figure 0: Stage 01 Input Integrity" />
-      <figcaption><strong>Figure 0.</strong> Stage 01 signal health, raw Sanger Phred distributions, and RefSeq multi-exon vs. intronless processed pseudogene map. <a href="figures/fig0_stage01_input_forensics.svg">[Editable Vector SVG]</a></figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Pillar 1 (Stage 02) &mdash; RT-qPCR MIQE, Pfaffl &amp; <code>geNorm</code> Audit (<code>H1 = ROBUST</code>)</h2>
-    <p>Extracted dual-method Cq (Threshold vs. SDM, Pearson <code>r = {s2m['cq_thr_vs_sdm_pearson_r']}</code>) across <code>24,576</code> curves. Overall MIQE pass: <strong>{s2m['miqe_pass_targets']}/{s2m['total_targets']}</strong> (<code>NTC_CLEAN = {s2m['ntc_clean']}</code>, <code>NTC_LATE_WARN = {s2m['ntc_late_warn']}</code>, <code>NTC_FAIL = {s2m['ntc_fail']}</code>). The repetitive normalizer <code>ALUsq</code> fails catastrophically (<code>E = 568.75%</code>, <code>R&sup2; = 0.65455</code>, <code>NTC Cq = 22.94</code>) yet falsely jumps to <code>geNorm</code> rank #1 under naive <code>E = 2.0</code>! Permutation null FPR (500 iterations, <code>seed=42</code>): <strong>{s2m['null_mean_sig_frac_p01']*100:.2f}%</strong> at <code>|t| &ge; 2.58</code>.</p>
-    <figure>
-      <img src="figures/fig1_qpcr_miqe_audit.png" alt="Figure 1: RT-qPCR MIQE Audit" />
-      <figcaption><strong>Figure 1.</strong> Vermeulen/Ruijter standard-curve efficiency &amp; NTC audit, naive 2<sup>&minus;&Delta;&Delta;Ct</sup> distortion, <code>geNorm</code> vs. GTEx v10 stability, and RDML melt-curve specificity. <a href="figures/fig1_qpcr_miqe_audit.svg">[Editable Vector SVG]</a></figcaption>
-    </figure>
-    <h3>Counterfactual Model Comparison vs. Gold-Standard Pfaffl (<code>n = 58</code> non-anchor TOIs)</h3>
-    <div class="scroll"><table><thead><tr><th>Counterfactual Model</th><th>n</th><th>Pearson r</th><th>Spearman &rho;</th><th>Median |&Delta;log<sub>2</sub>FC|</th><th>Max |&Delta;log<sub>2</sub>FC|</th><th>Sign Concordance</th></tr></thead><tbody>{pert_rows_html}</tbody></table></div>
-    <h3>GTEx v10 54-Tissue Baseline Stability (Normal Adult Tissues)</h3>
-    <div class="scroll"><table><thead><tr><th>Gene</th><th>Role</th><th>Median TPM</th><th>log<sub>2</sub>(TPM+1) SD</th><th>log<sub>2</sub>(TPM+1) CV</th><th>Max/Min Ratio</th><th>Top Tissue</th></tr></thead><tbody>{gtex_rows_html}</tbody></table></div>
-    <h3>Official RDML Multi-Instrument Verification</h3>
-    <div class="scroll"><table><thead><tr><th>File</th><th>Instrument / Assay</th><th>Key Metric</th><th>NTC / QC</th><th>Verdict</th></tr></thead><tbody>{rdml_rows_html}</tbody></table></div>
-  </section>
-
-  <section>
-    <h2>Pillar 2 (Stage 03) &mdash; Sanger <code>.ab1</code> Chromatogram Forensics (<code>H2 = ROBUST</code>)</h2>
-    <p>Separates true heterozygous indel phase-shifts (clean high-Q upstream plateau + abrupt double-peak step) from global low-quality capillary failure (<code>low_quality_control.ab1</code>). Naive <code>Q<sub>med</sub> &lt; 25</code> QC falsely discards <code>donor_example_knockin.ab1</code> and <code>heterozygous.ab1</code>. Cas9 cut-site accuracy: <code>good_example_edited.ab1</code> (<code>-3 bp</code>), <code>donor_example_knockin.ab1</code> (<code>+4 bp</code>). Galaxy <code>tracy</code> alignment error drops to <strong>0.00%</strong> after Mott <code>p = 0.01</code> trimming. Max permutation null FP rate (500 shuffles &times; 8 traces): <strong>{s3m['max_null_phase_shift_fp_rate_pct']:.2f}%</strong>.</p>
-    <figure>
-      <img src="figures/fig2_sanger_chromatogram_audit.png" alt="Figure 2: Sanger .ab1 Forensics" />
-      <figcaption><strong>Figure 2.</strong> Stacked 4-color electropherograms at the SpCas9 cut site, rolling secondary-peak profiles, Mott trimming lengths &amp; <code>tracy</code> alignment error drop, and 4-class forensic decision space. <a href="figures/fig2_sanger_chromatogram_audit.svg">[Editable Vector SVG]</a></figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>File</th><th>Len</th><th>Raw Q<sub>med</sub></th><th>Mott p=0.05</th><th>Het &ge;25%</th><th>Upst. Q</th><th>&Delta;r</th><th>CP (bp)</th><th>Null p</th><th>Forensic Class</th></tr></thead><tbody>{sanger_rows_html}</tbody></table></div>
-  </section>
-
-  <section>
-    <h2>Pillar 3 (Stage 04) &mdash; Anti-Pseudogene &amp; <code>gnomAD v4</code> Primer Audit (<code>H3 = ROBUST</code>)</h2>
-    <p>Across <code>26</code> Ensembl GRCh38 <code>MANE Select</code> exon&ndash;exon junctions, <strong>{s4m['pten_mean_junction_pg_vulnerable_pct']}%</strong> of <code>PTEN</code> junction-spanning oligos and <strong>{s4m['gapdh_mean_junction_pg_vulnerable_pct']}%</strong> of <code>GAPDH</code> junction-spanning oligos still have <code>0</code> mismatches in their 3'-terminal <code>5 nt</code> against intronless processed pseudogenes (<code>PTENP1</code>, <code>GAPDHP1/63/72</code>). In a 500-draw random CDS primer null, <strong>97.6%</strong> (<code>PTEN</code>) and <strong>95.8%</strong> (<code>GAPDH</code>) cross-amplify pseudogenes. Mapped <strong>{s4m['gnomad_primer_overlapping_snps']}</strong> hits from <strong>{s4m['gnomad_exonic_variants_loaded']:,}</strong> real <code>gnomAD v4</code> exonic variants. <em>Caveat:</em> <code>PTEN_P3</code> (<code>fwd_mm_term1=1, rev_mm=0</code>) and <code>GAPDH_P3</code> (<code>fwd_total_mm=3, fwd_mm_term1=1, rev_mm=0</code> against <code>GAPDHP63</code>) rely on a single 3'-terminal mismatch on the forward primer (and <code>PTEN_P3</code> has <code>gnomad_max_af_all=0.001393</code> outside its 3'-5nt zone); experimental &Delta;Cq validation or LNA refinement is required before clinical use.</p>
-    <figure>
-      <img src="figures/fig3_primer_pseudogene_audit.png" alt="Figure 3: Anti-Pseudogene & gnomAD Primer Audit" />
-      <figcaption><strong>Figure 3.</strong> Homology trap map, splice-junction vulnerability vs. 500-draw random CDS null, 9-pair 5-gate wet-lab scorecard, and <code>gnomAD v4</code> SNP footprint across 18 primers. <a href="figures/fig3_primer_pseudogene_audit.svg">[Editable Vector SVG]</a></figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Pair ID</th><th>Fwd / Rev (5'&rarr;3')</th><th>Exons</th><th>Intron (bp)</th><th>T<sub>m</sub> F/R</th><th>Thermo</th><th>gDNA</th><th>Pseudo</th><th>gnomAD</th><th>Overall</th></tr></thead><tbody>{primer_rows_html}</tbody></table></div>
-  </section>
-
-  <section>
-    <h2>Limitations, Blind Spots &amp; Scope Boundaries</h2>
-    <ul>{blind_items_html}</ul>
-  </section>
-
-  <section>
-    <h2>Primary-Source Citations &amp; Database Attributions</h2>
-    <p>All 7 PubMed citations were resolved and verified via DOI using the <code>pubmed-database</code> API wrapper (<a href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/">NCBI Disclaimer</a>). External databases: <strong>GTEx v10</strong> (<a href="https://gtexportal.org/home/license">license</a>), <strong>Ensembl GRCh38 MANE Select</strong> (<a href="https://useast.ensembl.org/index.html">terms</a>, default <code>species=human</code>), and <strong>gnomAD v4</strong> (<a href="https://gnomad.broadinstitute.org/policies">policies</a>).</p>
-    <div class="scroll"><table><thead><tr><th>PMID</th><th>First Author</th><th>Year</th><th>Journal</th><th>Official Title</th></tr></thead><tbody>{pm_rows_html}</tbody></table></div>
-  </section>
-
-  <footer>Generated automatically by <code>src/05_build_report.py</code> &bull; Zero manual edits &bull; Audit-Runs-LAST SHA-256 locked via <code>src/reconcile_numbers.py</code></footer>
+<div class="doc-title-block">
+  <h1>Wet-Lab Sanger and RT-qPCR Forensic Toolkit</h1>
+  <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
+  <p class="doc-affiliation">MIQE RT-qPCR (Pfaffl, geNorm) &middot; Sanger <code>.ab1</code> QC &middot; Anti-Pseudogene &amp; <code>gnomAD v4</code> Primers</p>
+  <p class="doc-date">Reproducible Audited Report &middot; <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button></p>
 </div>
+
+<p>
+<b>Summary.</b> This report consolidates verified outputs from Stages <code>01</code> to <code>05</code> across {n_files}/{n_files} public files ({total_mb:.2f} MB, 0 blockers). Data are drawn from Vermeulen 2009 / Ruijter 2013, 5 RDML archives, 8 Sanger <code>.ab1</code> traces, and NCBI RefSeq transcripts and pseudogenes, cross-checked against <b>GTEx v10</b> (54 tissues), <b>Ensembl GRCh38 MANE Select</b>, <b>gnomAD v4</b> (3,413 exonic variants), and <b>PubMed</b> (7 DOI-verified citations).
+</p>
+
+<div class="scroll">
+  <table class="summary-grid" aria-label="Summary metrics">
+    <thead>
+      <tr>
+        <th>Raw Files</th>
+        <th>MIQE Pass</th>
+        <th>Max 2<sup>&minus;&Delta;&Delta;Ct</sup> p95 Err</th>
+        <th>Sanger .ab1</th>
+        <th>Rescued Primers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="val">{n_files}/{n_files} OK</td>
+        <td class="val">{s2m['miqe_pass_targets']}/{s2m['total_targets']}</td>
+        <td class="val">{s2m['max_p95_err_ddct_vs_pfaffl_pct']:.2f}% ({s2m['worst_distorted_gene']})</td>
+        <td class="val">4 Indel / 1 Fail</td>
+        <td class="val">{s4m['overall_pass_pairs']}/{s4m['panel_pairs']} PASS</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="toc">
+  <h2 id="table_of_contents">Table of contents</h2>
+  <div class="toc-links">
+    <a href="#sec-0">Executive triage summary (Figure 4)</a><br>
+    <a href="#sec-1">Stage 01: Input integrity and metadata forensics</a><br>
+    <a href="#sec-2">Pillar 1: RT-qPCR MIQE, Pfaffl and geNorm audit</a><br>
+    <a href="#sec-3">Pillar 2: Sanger .ab1 chromatogram forensics</a><br>
+    <a href="#sec-4">Pillar 3: Anti-pseudogene and gnomAD v4 primer audit</a><br>
+    <a href="#sec-5">Limitations, blind spots and citations</a><br>
+  </div>
+</div>
+
+<h2 id="sec-0">Executive triage summary</h2>
+<figure>
+  <img src="figures/fig4_wetlab_triage_summary.png" alt="Figure 4: Integrated Wet-Lab Forensic Triage Summary" />
+  <figcaption><b>Figure 4.</b> Cross-pillar QC funnel, measured cost of naive wet-lab shortcuts, null calibration audit, and rescued wet-lab prescription. <a href="figures/fig4_wetlab_triage_summary.svg">[Editable Vector SVG]</a></figcaption>
+</figure>
+
+<h2 id="sec-1">Stage 01: Input integrity and metadata forensics (<code>BLOCKER = 0</code>)</h2>
+<div class="alert"><b>Silent join trap caught.</b> All <code>192</code> NTC (<code>water</code>) wells across <code>64</code> Vermeulen plates (<code>P20/P22/P24</code>) carried <code>target = NaN</code> in <code>reactions.csv.gz</code>; a naive inner join drops 100% of NTC controls. Deterministic recovery from <code>plate</code> gave 0 mismatches across 24,384 non-NTC wells. Sole 45-cycle plate: <code>ALUsq</code> (<code>384 &times; 5 = 1,920</code> rows difference).</div>
+<figure>
+  <img src="figures/fig0_stage01_input_forensics.png" alt="Figure 0: Stage 01 Input Integrity" />
+  <figcaption><b>Figure 0.</b> Stage 01 signal health, raw Sanger Phred distributions, and RefSeq multi-exon vs. intronless processed pseudogene map. <a href="figures/fig0_stage01_input_forensics.svg">[Editable Vector SVG]</a></figcaption>
+</figure>
+
+<h2 id="sec-2">Pillar 1 (Stage 02): RT-qPCR MIQE, Pfaffl and <code>geNorm</code> audit (<code>H1 = ROBUST</code>)</h2>
+<p>Extracted dual-method Cq (Threshold vs. SDM, Pearson <code>r = {s2m['cq_thr_vs_sdm_pearson_r']}</code>) across <code>24,576</code> curves. Overall MIQE pass: <b>{s2m['miqe_pass_targets']}/{s2m['total_targets']}</b> (<code>NTC_CLEAN = {s2m['ntc_clean']}</code>, <code>NTC_LATE_WARN = {s2m['ntc_late_warn']}</code>, <code>NTC_FAIL = {s2m['ntc_fail']}</code>). Repetitive normalizer <code>ALUsq</code> fails (<code>E = 568.75%</code>, <code>R&sup2; = 0.65455</code>, <code>NTC Cq = 22.94</code>) yet rises to <code>geNorm</code> rank #1 under naive <code>E = 2.0</code>. Permutation null FPR (500 iterations, <code>seed=42</code>): <b>{s2m['null_mean_sig_frac_p01']*100:.2f}%</b> at <code>|t| &ge; 2.58</code>.</p>
+<figure>
+  <img src="figures/fig1_qpcr_miqe_audit.png" alt="Figure 1: RT-qPCR MIQE Audit" />
+  <figcaption><b>Figure 1.</b> Vermeulen/Ruijter standard-curve efficiency and NTC audit, naive 2<sup>&minus;&Delta;&Delta;Ct</sup> distortion, <code>geNorm</code> vs. GTEx v10 stability, and RDML melt-curve specificity. <a href="figures/fig1_qpcr_miqe_audit.svg">[Editable Vector SVG]</a></figcaption>
+</figure>
+<h3>Counterfactual model comparison vs. gold-standard Pfaffl (<code>n = 58</code> non-anchor TOIs)</h3>
+<div class="scroll"><table><thead><tr><th>Counterfactual Model</th><th>n</th><th>Pearson r</th><th>Spearman &rho;</th><th>Median |&Delta;log<sub>2</sub>FC|</th><th>Max |&Delta;log<sub>2</sub>FC|</th><th>Sign Concordance</th></tr></thead><tbody>{pert_rows_html}</tbody></table></div>
+<h3>GTEx v10 54-tissue baseline stability (normal adult tissues)</h3>
+<div class="scroll"><table><thead><tr><th>Gene</th><th>Role</th><th>Median TPM</th><th>log<sub>2</sub>(TPM+1) SD</th><th>log<sub>2</sub>(TPM+1) CV</th><th>Max/Min Ratio</th><th>Top Tissue</th></tr></thead><tbody>{gtex_rows_html}</tbody></table></div>
+<h3>Official RDML multi-instrument verification</h3>
+<div class="scroll"><table><thead><tr><th>File</th><th>Instrument / Assay</th><th>Key Metric</th><th>NTC / QC</th><th>Verdict</th></tr></thead><tbody>{rdml_rows_html}</tbody></table></div>
+
+<h2 id="sec-3">Pillar 2 (Stage 03): Sanger <code>.ab1</code> chromatogram forensics (<code>H2 = ROBUST</code>)</h2>
+<p>Separates heterozygous indel phase-shifts (clean high-Q upstream plateau plus abrupt double-peak step) from global capillary failure (<code>low_quality_control.ab1</code>). Naive <code>Q<sub>med</sub> &lt; 25</code> QC discards <code>donor_example_knockin.ab1</code> and <code>heterozygous.ab1</code>. Cas9 cut-site accuracy: <code>good_example_edited.ab1</code> (<code>-3 bp</code>), <code>donor_example_knockin.ab1</code> (<code>+4 bp</code>). Galaxy <code>tracy</code> alignment error drops to <b>0.00%</b> after Mott <code>p = 0.01</code> trimming. Max permutation null FP rate (500 shuffles &times; 8 traces): <b>{s3m['max_null_phase_shift_fp_rate_pct']:.2f}%</b>.</p>
+<figure>
+  <img src="figures/fig2_sanger_chromatogram_audit.png" alt="Figure 2: Sanger .ab1 Forensics" />
+  <figcaption><b>Figure 2.</b> Stacked 4-color electropherograms at the SpCas9 cut site, rolling secondary-peak profiles, Mott trimming lengths and <code>tracy</code> alignment error drop, and 4-class forensic decision space. <a href="figures/fig2_sanger_chromatogram_audit.svg">[Editable Vector SVG]</a></figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th>File</th><th>Len</th><th>Raw Q<sub>med</sub></th><th>Mott p=0.05</th><th>Het &ge;25%</th><th>Upst. Q</th><th>&Delta;r</th><th>CP (bp)</th><th>Null p</th><th>Forensic Class</th></tr></thead><tbody>{sanger_rows_html}</tbody></table></div>
+
+<h2 id="sec-4">Pillar 3 (Stage 04): Anti-pseudogene and <code>gnomAD v4</code> primer audit (<code>H3 = ROBUST</code>)</h2>
+<p>Across <code>26</code> Ensembl GRCh38 <code>MANE Select</code> exon-exon junctions, <b>{s4m['pten_mean_junction_pg_vulnerable_pct']}%</b> of <code>PTEN</code> junction-spanning oligos and <b>{s4m['gapdh_mean_junction_pg_vulnerable_pct']}%</b> of <code>GAPDH</code> junction-spanning oligos still have <code>0</code> mismatches in their 3'-terminal <code>5 nt</code> against intronless processed pseudogenes (<code>PTENP1</code>, <code>GAPDHP1/63/72</code>). In a 500-draw random CDS null, <b>97.6%</b> (<code>PTEN</code>) and <b>95.8%</b> (<code>GAPDH</code>) cross-amplify pseudogenes. Mapped <b>{s4m['gnomad_primer_overlapping_snps']}</b> hits from <b>{s4m['gnomad_exonic_variants_loaded']:,}</b> real <code>gnomAD v4</code> exonic variants. <em>Caveat:</em> <code>PTEN_P3</code> (<code>fwd_mm_term1=1, rev_mm=0</code>) and <code>GAPDH_P3</code> (<code>fwd_total_mm=3, fwd_mm_term1=1, rev_mm=0</code> against <code>GAPDHP63</code>) rely on a single 3'-terminal mismatch on the forward primer (and <code>PTEN_P3</code> has <code>gnomad_max_af_all=0.001393</code> outside its 3'-5nt zone); experimental &Delta;Cq validation or LNA refinement is required before clinical use.</p>
+<figure>
+  <img src="figures/fig3_primer_pseudogene_audit.png" alt="Figure 3: Anti-Pseudogene & gnomAD Primer Audit" />
+  <figcaption><b>Figure 3.</b> Homology trap map, splice-junction vulnerability vs. 500-draw random CDS null, 9-pair 5-gate wet-lab scorecard, and <code>gnomAD v4</code> SNP footprint across 18 primers. <a href="figures/fig3_primer_pseudogene_audit.svg">[Editable Vector SVG]</a></figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th>Pair ID</th><th>Fwd / Rev (5'&rarr;3')</th><th>Exons</th><th>Intron (bp)</th><th>T<sub>m</sub> F/R</th><th>Thermo</th><th>gDNA</th><th>Pseudo</th><th>gnomAD</th><th>Overall</th></tr></thead><tbody>{primer_rows_html}</tbody></table></div>
+
+<h2 id="sec-5">Limitations, blind spots and citations</h2>
+<ul>{blind_items_html}</ul>
+<p>All 7 PubMed citations were resolved via DOI using <code>pubmed-database</code> (<a href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/">NCBI Disclaimer</a>). External databases: <b>GTEx v10</b> (<a href="https://gtexportal.org/home/license">license</a>), <b>Ensembl GRCh38 MANE Select</b> (<a href="https://useast.ensembl.org/index.html">terms</a>, default <code>species=human</code>), and <b>gnomAD v4</b> (<a href="https://gnomad.broadinstitute.org/policies">policies</a>).</p>
+<div class="scroll"><table><thead><tr><th>PMID</th><th>First Author</th><th>Year</th><th>Journal</th><th>Official Title</th></tr></thead><tbody>{pm_rows_html}</tbody></table></div>
+
+<footer>
+  Generated by <code>src/05_build_report.py</code> &middot; SHA-256 locked via <code>src/reconcile_numbers.py</code><br>
+  <a href="https://github.com/Mojtaba20011/wetlab-sanger-qpcr-toolkit">Source repository</a>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<script>
+  (function () {{
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
+    function close() {{ lb.classList.remove("open"); lbImg.src = ""; }}
+    document.querySelectorAll("figure img").forEach((img) => {{
+      img.addEventListener("click", () => {{
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        const fig = img.closest("figure");
+        const cap = fig ? fig.querySelector("figcaption") : null;
+        lbCap.innerHTML = cap ? cap.innerHTML : "";
+        lb.classList.add("open");
+      }});
+    }});
+    lb.addEventListener("click", (e) => {{ if (e.target === lb || e.target === lbImg) close(); }});
+    closeBtn.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {{ if (e.key === "Escape") close(); }});
+  }})();
+</script>
 </body>
 </html>
 """
