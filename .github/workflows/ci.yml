@@ -36,7 +36,6 @@ jobs:
 
           required = [
               "results/report.html",
-              "results/audits/reviewer2_critic_report.md",
               "results/tables/qpcr_efficiency.csv",
               "results/tables/qpcr_pfaffl_vs_ddct.csv",
               "results/tables/sanger_trace_qc.csv",

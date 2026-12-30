@@ -1,6 +1,6 @@
 # Wet-lab Sanger and RT-qPCR forensic toolkit
 
-![Status](https://img.shields.io/badge/Status-Complete%20%26%20Self--Audited-009E73)
+![Status](https://img.shields.io/badge/Status-Complete-009E73)
 ![MIQE](https://img.shields.io/badge/qPCR-MIQE%20%7C%20Pfaffl%20%7C%20geNorm-0072B2)
 ![Sanger](https://img.shields.io/badge/Sanger-.ab1%20%7C%20Mott%20%7C%20Indel%20Phase--Shift-805AD5)
 ![Primers](https://img.shields.io/badge/Primers-Anti--Pseudogene%20%7C%20gnomAD%20v4-D97706)
@@ -100,7 +100,7 @@ wetlab-sanger-qpcr-toolkit/
 │   ├── STUDY_DESIGN.md          # Provenance lock, hypotheses H1–H3 & observed verdicts
 │   └── PIPELINE_SPEC.md         # Modular Stage 01–05 specification & audit gates
 ├── results/
-│   ├── audits/                  # Stage 01–04 audits, unified report & Reviewer #2 lock
+│   ├── audits/                  # Stage 01–04 audits & reconciliation manifest
 │   ├── figures/                 # Fig 0–4 (300 DPI PNG + pure editable vector SVG)
 │   ├── tables/                  # Checksums, MIQE, geNorm, Sanger, Primer & gnomAD CSVs
 │   └── report.html              # Standalone audited HTML report

@@ -30,3 +30,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Internal oral-defense / Reviewer #2 notes (local-only)
+*reviewer2_critic_report*.md
