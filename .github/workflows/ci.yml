@@ -1,0 +1,69 @@
+name: CI - Tests, Syntax and Artifact Integrity
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile-check pipeline scripts
+        run: |
+          python -m py_compile \
+            src/01_verify_inputs_and_metadata.py \
+            src/02_qpcr_miqe_pfaffl_audit.py \
+            src/03_sanger_ab1_forensics.py \
+            src/04_primer_pseudogene_audit.py \
+            src/05_build_report.py \
+            src/reconcile_numbers.py
+
+      - name: Verify required tables, figures, audit, and report artifacts
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "results/report.html",
+              "results/audits/reviewer2_critic_report.md",
+              "results/tables/qpcr_efficiency.csv",
+              "results/tables/qpcr_pfaffl_vs_ddct.csv",
+              "results/tables/sanger_trace_qc.csv",
+              "results/tables/primer_pseudogene_mismatches.csv",
+              "results/figures/fig0_stage01_input_forensics.png",
+              "results/figures/fig0_stage01_input_forensics.svg",
+              "results/figures/fig1_qpcr_miqe_audit.png",
+              "results/figures/fig1_qpcr_miqe_audit.svg",
+              "results/figures/fig2_sanger_chromatogram_audit.png",
+              "results/figures/fig2_sanger_chromatogram_audit.svg",
+              "results/figures/fig3_primer_pseudogene_audit.png",
+              "results/figures/fig3_primer_pseudogene_audit.svg",
+              "results/figures/fig4_wetlab_triage_summary.png",
+              "results/figures/fig4_wetlab_triage_summary.svg",
+          ]
+          missing = [p for p in required if not Path(p).is_file() or Path(p).stat().st_size == 0]
+          if missing:
+              print("Missing or empty required artifacts:", missing)
+              sys.exit(1)
+
+          print(f"All {len(required)} required artifacts verified.")
+          EOF
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest numpy pandas scipy statsmodels matplotlib seaborn requests PyYAML biopython primer3-py openpyxl
+
+      - name: Run pytest suite
+        run: pytest -v --tb=short
